@@ -74,7 +74,7 @@ def load_jobs():
     save_jobs()
 
 def gpu_info():
-    if not Path("/dev/nvidia0").exists():
+    if False:  # Salad containers have no /dev/nvidia0; trust nvidia-smi
         return {"available": False, "status": "no_gpu"}
     try:
         out = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=10)
