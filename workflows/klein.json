@@ -1,0 +1,365 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "flux/flux-2-klein-9b-fp8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+   "type": "flux2",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Use the four reference images as four distinct women. Keep each woman's exact face, hairstyle and outfit from her own reference image; do not swap or blend identities. Seat them around one square mahjong table in a diamond arrangement, high-angle three-quarter view, all four faces clearly visible and turned three-quarters toward the table: top-left the woman with straight black hair in the black zip dress; top-right the woman with long brown wavy hair in the navy dress; bottom-left the blonde woman in the red dress; bottom-right the woman with a high ponytail in the black leather outfit. They are playing mahjong together: green felt table, rows of white mahjong tiles in front of each player, a few discarded tiles in the center, each woman reaching for or holding a tile, natural hands with five fingers. Photorealistic, bright indoor lighting, sharp focus, no text, no watermark, no extra people, no duplicated faces.",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "Jade_Nguyen.png"
+  }
+ },
+ "20": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16
+  }
+ },
+ "30": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "20",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "40": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "4",
+    0
+   ],
+   "latent": [
+    "30",
+    0
+   ]
+  }
+ },
+ "50": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "5",
+    0
+   ],
+   "latent": [
+    "30",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "Kayla_Ortiz.png"
+  }
+ },
+ "21": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "11",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16
+  }
+ },
+ "31": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "21",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "41": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "40",
+    0
+   ],
+   "latent": [
+    "31",
+    0
+   ]
+  }
+ },
+ "51": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "50",
+    0
+   ],
+   "latent": [
+    "31",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "Lila_Harper.png"
+  }
+ },
+ "22": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "12",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16
+  }
+ },
+ "32": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "22",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "42": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "41",
+    0
+   ],
+   "latent": [
+    "32",
+    0
+   ]
+  }
+ },
+ "52": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "51",
+    0
+   ],
+   "latent": [
+    "32",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "Mia_Rodriguez.png"
+  }
+ },
+ "23": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "13",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1.0,
+   "resolution_steps": 16
+  }
+ },
+ "33": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "23",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "43": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "42",
+    0
+   ],
+   "latent": [
+    "33",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "52",
+    0
+   ],
+   "latent": [
+    "33",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "61": {
+  "class_type": "Flux2Scheduler",
+  "inputs": {
+   "steps": 4,
+   "width": 1024,
+   "height": 1024
+  }
+ },
+ "62": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "63": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "64": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "43",
+    0
+   ],
+   "negative": [
+    "53",
+    0
+   ],
+   "cfg": 1.0
+  }
+ },
+ "65": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "63",
+    0
+   ],
+   "guider": [
+    "64",
+    0
+   ],
+   "sampler": [
+    "62",
+    0
+   ],
+   "sigmas": [
+    "61",
+    0
+   ],
+   "latent_image": [
+    "60",
+    0
+   ]
+  }
+ },
+ "66": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "65",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "67": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "66",
+    0
+   ],
+   "filename_prefix": "mahjong"
+  }
+ }
+}
